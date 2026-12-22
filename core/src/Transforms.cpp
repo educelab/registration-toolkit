@@ -13,8 +13,9 @@ namespace fs = std::filesystem;
 
 namespace
 {
-// ITK only registers its IO factories automatically for targets which include
-// ITK_USE_FILE. We link the ITK modules directly, so register them ourselves.
+// Linking ITK's IO modules doesn't register their factories. ITK's CMake can
+// generate the registration, but only for the project which calls it, so
+// register them here to also cover downstream users of the library.
 void RegisterTransformIO()
 {
     [[maybe_unused]] static const bool registered = [] {
