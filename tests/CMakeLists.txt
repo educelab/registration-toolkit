@@ -38,6 +38,7 @@ endforeach()
 set(graph_tests
     src/TestImageOps.cpp
     src/TestMeshOpsSerialization.cpp
+    src/TestDeformableRegistrationSerialization.cpp
 )
 
 foreach(src ${graph_tests})

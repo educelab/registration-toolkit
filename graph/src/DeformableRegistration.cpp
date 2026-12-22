@@ -87,7 +87,7 @@ void rtg::DeformableRegistrationNode::deserialize_(
             meta["intermediates"].get<std::pair<std::string, std::size_t>>();
         intermediates_.clear();
         for (const auto i : range(num)) {
-            auto path = cacheDir / dir / (std::to_string(i) + ".tfm)");
+            auto path = cacheDir / dir / (std::to_string(i) + ".tfm");
             intermediates_.emplace_back(ReadTransform(path));
         }
     }
